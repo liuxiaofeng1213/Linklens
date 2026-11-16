@@ -1,0 +1,100 @@
+name: linklens
+
+x-runtime: &runtime
+  image: linklens-backend:${LINKLENS_IMAGE_TAG:?Set LINKLENS_IMAGE_TAG in .env}
+  platform: linux/amd64
+  pull_policy: never
+  init: true
+  working_dir: /app
+  env_file:
+    - .env
+  environment:
+    LINKLENS_CODEX_CWD: /app
+    LINKLENS_CODEX_HOME: /app/.codex-home
+    LINKLENS_DATABASE_PATH: /app/.linklens-data/linklens.db
+    LINKLENS_APK_WORKSPACE_ROOT: /app/workspace/apks
+    LINKLENS_RESEARCH_TASK_WORKSPACE_ROOT: /app/workspace/research-tasks
+    LINKLENS_JADX_EXECUTABLE: /opt/jadx/bin/jadx
+    LINKLENS_CODEX_PROXY_BASE_URL: http://127.0.0.1:8000/internal/codex/v1
+  volumes:
+    - ./data/app:/app/.linklens-data
+    - ./data/codex:/app/.codex-home
+    - ./data/workspace:/app/workspace
+  logging:
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "3"
+  stop_grace_period: 60s
+
+services:
+  migrate:
+    <<: *runtime
+    command: ["python", "-m", "alembic", "upgrade", "head"]
+    restart: "no"
+
+  api:
+    <<: *runtime
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=5)"]
+      interval: 15s
+      timeout: 8s
+      retries: 5
+      start_period: 20s
+
+  mcp:
+    <<: *runtime
+    command: ["python", "-m", "app.applications.linklens.tools.mcp_server"]
+    network_mode: service:api
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+        restart: true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 8765), timeout=5).close()"]
+      interval: 15s
+      timeout: 8s
+      retries: 5
+      start_period: 20s
+
+  worker:
+    <<: *runtime
+    command: ["python", "-m", "app.applications.linklens.workers.research_tasks"]
+    network_mode: service:api
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+        restart: true
+      mcp:
+        condition: service_healthy
+        restart: true
+
+  web:
+    image: linklens-web:${LINKLENS_IMAGE_TAG:?Set LINKLENS_IMAGE_TAG in .env}
+    platform: linux/amd64
+    pull_policy: never
+    restart: unless-stopped
+    ports:
+      - "${LINKLENS_BIND_ADDRESS:-127.0.0.1}:${LINKLENS_HTTP_PORT:-8080}:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+      mcp:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 15s
+      timeout: 8s
+      retries: 5
+      start_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

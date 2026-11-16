@@ -1,0 +1,52 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Isolated Codex runtime (company gateway; do not reuse ~/.codex ChatGPT login)
+.codex-home/
+
+# Local application data
+.linklens-data/
+tmp/
+
+# Local DBs / SQLite (fallback if not under .linklens-data/)
+*.db
+*.sqlite
+*.sqlite3
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Tests / caches
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# IDE / editor
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Analysis workspace artifacts (any workspace/ dir at any depth)
+# 覆盖两种情况：
+#   - 项目根下的 workspace/（正常运行目录）
+#   - scripts/ 或其他子目录下意外冒出的 workspace/（相对路径导致）
+**/workspace/**
+!workspace/.gitkeep
+
+# OS
+deploy/vendor/
+Thumbs.db
+Desktop.ini
+.DS_Store
