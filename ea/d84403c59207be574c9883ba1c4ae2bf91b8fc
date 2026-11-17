@@ -1,0 +1,61 @@
+app/harness/session/storage/postgres.py
+  s_d589d7efbfccef::t_96df40a209f6c2 1-64,68-154
+  s_d589d7efbfccef::t_670565a7919f96 65-67
+tests/harness/conftest.py
+  s_d589d7efbfccef::t_b8cb249ee916db 1-69
+.env.example
+  s_d589d7efbfccef::t_64561b75aa6186 64-69
+tests/harness/test_codec.py
+  s_d589d7efbfccef::t_b8cb249ee916db 1-124
+tests/harness/test_session.py
+  s_d589d7efbfccef::t_b8cb249ee916db 1-135
+app/harness/session/models.py
+  s_d589d7efbfccef::t_96df40a209f6c2 1-49
+migrations/harness/script.py.mako
+  s_d589d7efbfccef::t_64561b75aa6186 1-22
+tests/harness/test_storage_validation.py
+  s_d589d7efbfccef::t_4fd5bc1f3b6c48 1-33,36-98
+  s_d589d7efbfccef::t_670565a7919f96 34-35
+app/harness/session/storage/codec.py
+  s_d589d7efbfccef::t_96df40a209f6c2 1-134
+app/harness/session/README.md
+  s_d589d7efbfccef::t_64561b75aa6186 1-98
+migrations/harness/env.py
+  s_d589d7efbfccef::t_64561b75aa6186 1-57
+migrations/harness/versions/0001_agent_sessions.py
+  s_d589d7efbfccef::t_64561b75aa6186 1-41
+app/harness/session/errors.py
+  s_d589d7efbfccef::t_96df40a209f6c2 1-21
+tests/harness/test_postgres.py
+  s_d589d7efbfccef::t_4fd5bc1f3b6c48 1-300
+app/harness/session/storage/schema.py
+  s_d589d7efbfccef::t_96df40a209f6c2 1-31
+app/harness/session/session.py
+  s_d589d7efbfccef::t_96df40a209f6c2 1-76
+app/harness/session/storage/base.py
+  s_d589d7efbfccef::t_96df40a209f6c2 1-32
+app/harness/session/storage/__init__.py
+  s_d589d7efbfccef::t_96df40a209f6c2 1-3
+app/harness/session/__init__.py
+  s_d589d7efbfccef::t_96df40a209f6c2 1-13
+alembic-harness.ini
+  s_d589d7efbfccef::t_64561b75aa6186 1-7
+pyproject.toml
+  s_d589d7efbfccef::t_96df40a209f6c2 27-30,43-46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.8",
+  "base_commit_sha": "ead84403c59207be574c9883ba1c4ae2bf91b8fc",
+  "prompts": {},
+  "sessions": {
+    "s_d589d7efbfccef": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e771-6476-7d52-8fc8-38ffee00fe8f",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "xiaofeng.liu1 <xiaofeng.liu1@transsion.com>"
+    }
+  }
+}
